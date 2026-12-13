@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>风神瞳定位助手 · 蒙德 66 个</title>
+  <meta name="description" content="上传一张原神截图，识别你在蒙德的哪个区域，列出附近的风神瞳编号、攻略时间点和 B 站跳转链接。只覆盖蒙德 66 个风神瞳，认不出就拒答。" />
+  <meta name="theme-color" content="#f2ede0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f6f68'/%3E%3Cpath d='M32 13c8 0 14 6 14 13 0 5-3 9-8 11 1-6-2-11-8-13 5-1 8-4 8-7 0-2-2-4-6-4zm-2 38c-8 0-14-6-14-13 0-5 3-9 8-11-1 6 2 11 8 13-5 1-8 4-8 7 0 2 2 4 6 4z' fill='%23fffdf7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/app.css" />
+  <script src="vendor/tesseract/tesseract.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="coverage-pill">仅覆盖蒙德 · 66 个风神瞳</span>
+        <h1>风神瞳定位助手<span class="thin">ANEMOCULUS FINDER</span></h1>
+        <p class="lede">
+          上传一张截图，告诉你在哪、这片区域有几颗风神瞳、该看攻略视频的第几秒。
+          小地图看图标，大地图读地名；认不出就拒答，绝不替你猜。
+        </p>
+        <div class="flow" aria-label="识别流程">
+          <span>小地图看图标</span><i>→</i><span>大地图读地名</span><i>→</i><span>匹配分P</span><i>→</i><span>给出时间点</span>
+        </div>
+      </div>
+      <div class="hero-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="46" stroke="#1f6f68" stroke-opacity=".28" stroke-dasharray="2 5" />
+          <circle cx="60" cy="60" r="36" stroke="#b8893e" stroke-opacity=".32" />
+          <path d="M60 26c14 0 24 10 24 22 0 9-5 16-14 19 2-11-4-20-15-23 9-2 14-7 14-12 0-3-3-6-9-6Zm-4 68c-14 0-24-10-24-22 0-9 5-16 14-19-2 11 4 20 15 23-9 2-14 7-14 12 0 3 3 6 9 6Z" fill="#1f6f68" fill-opacity=".78"/>
+          <circle cx="60" cy="60" r="7" fill="#3aa8b8" />
+          <circle cx="60" cy="60" r="2.6" fill="#fffdf7" />
+          <path d="M60 12v9M60 99v9M12 60h9M99 60h9" stroke="#b8893e" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".6"/>
+          <path d="M25 25l6 6M89 89l6 6M95 25l-6 6M31 89l-6 6" stroke="#1f6f68" stroke-width="1.1" stroke-linecap="round" stroke-opacity=".35"/>
+        </svg>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel" aria-label="输入">
+        <div class="input-grid">
+          <div class="input-col">
+            <h2>1 · 上传截图</h2>
+            <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="选择或拖入一张原神截图">
+              <input type="file" id="fileInput" accept="image/*" hidden />
+              <div id="dzIdle" class="dz-idle">
+                <div class="dz-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" />
+                    <path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" />
+                  </svg>
+                </div>
+                <p class="dz-title">点击选择，或把截图拖到这里</p>
+                <p class="dz-sub">游戏画面小地图（认图标）或大地图（读地名）都行<br />也可以直接 Ctrl+V 粘贴</p>
+              </div>
+              <div id="dzPreview" class="preview hidden">
+                <img id="previewImg" alt="待识别的截图预览" />
+                <button id="removeImg" class="remove" type="button" aria-label="移除截图">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg>
+                </button>
+                <p id="previewMeta" class="preview-meta"></p>
+              </div>
+            </div>
+            <p class="hint">图片只在你的浏览器里处理，不会上传到服务器。请上传完整游戏截图，不要只裁小地图；小地图位于画面左上角时可直接认图标，大地图截图首次识别需加载中文 OCR 模型。</p>
+          </div>
+
+          <div class="or" aria-hidden="true">或</div>
+
+          <div class="input-col">
+            <h2>2 · 用一句话描述</h2>
+            <textarea id="textInput" maxlength="120" placeholder="例：我在蒲公英旁边的坡上，前面草地上有个风种子，背后是悬崖"></textarea>
+            <button id="textBtn" class="btn text-btn" type="button">用描述查找</button>
+            <p class="hint">描述只在攻略转写里检索候选；没有明确地名时，会请你从候选里选，而不是替你猜。</p>
+          </div>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="results" class="results" aria-live="polite" hidden></section>
+
+      <section class="panel quest-panel" id="questPanel" aria-labelledby="quest-title">
+        <div class="section-head">
+          <h2 id="quest-title">任务搜索</h2>
+          <p>输入任务名的一部分，查坐标和攻略步骤时间轴</p>
+        </div>
+        <div class="quest-search">
+          <input id="questInput" type="search" maxlength="40" placeholder="例：探索剑冢封印" autocomplete="off" aria-label="任务名关键词" />
+          <button id="questBtn" class="btn" type="button">查任务</button>
+        </div>
+        <div id="questResult" class="quest-result" aria-live="polite"></div>
+      </section>
+
+      <section class="panel manual-panel" id="manualPanel" aria-labelledby="manual-title">
+        <div class="section-head">
+          <h2 id="manual-title">认不出？直接选区域</h2>
+          <p>只列出视频覆盖的 12 个区域 / 20 个分P</p>
+        </div>
+        <div id="manualList" class="manual-list"></div>
+      </section>
+
+      <section class="notes" aria-label="使用说明">
+        <div class="note">
+          <h3>覆盖范围</h3>
+          <p>只覆盖蒙德地区的风神瞳，共 66 个、20 个攻略分P（不含片头说明）。不是全游戏收集品。</p>
+        </div>
+        <div class="note">
+          <h3>不猜规则</h3>
+          <p>小地图只认圆形范围内的图标，不认地形；任务、活动地脉图标不参与定位。没有可唯一定位的图标、图标之间互相矛盾、或大地图没读出地名时，都会给出候选让你自己点，不给伪造答案。</p>
+        </div>
+        <div class="note">
+          <h3>来源与版权</h3>
+          <p>视频源为 B 站 UP主「你的影月月」的蒙德风神瞳攻略。本站不转载视频画面；结果中的参考文案为语音转写整理，仅供定位对照，不是原字幕，完整内容请以原视频为准。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      数据基于公开视频语音转写整理，仅供参考 · 游戏《原神》及其素材版权归 miHoYo 所有<br />
+      攻略视频版权归原作者所有 · 本站不存储任何上传截图
+    </footer>
+  </div>
+</body>
+</html>

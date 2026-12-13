@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "updated": "2026-11-19",
+  "note": "小地图图标特征库。只收录实测确认的特征；未取得样本的类型 verified=false，不参与识别。匹配只用图标本身（主色 HSV、外框、内部符号），不做任何地形匹配。",
+  "matching": {
+    "cropSize": 320,
+    "circleCenter": [160, 160],
+    "circleRadius": 126,
+    "templateSize": 24,
+    "dilatePx": 1,
+    "minTemplateCoverage": 0.85,
+    "minTemplateIou": 0.35
+  },
+  "types": {
+    "boss_electro_hypostasis": {
+      "kind": "boss",
+      "label": "无相之雷",
+      "verified": true,
+      "sample": "t6_night.png（2275×1280，小地图右下角）",
+      "features": {
+        "dominantHsv": { "h": 254, "s": 0.46, "v": 0.49, "hTol": 14, "sTol": 0.14, "vTol": 0.14 },
+        "blob": { "area": 612, "bbox": [30, 31], "fill": 0.66 },
+        "frame": {
+          "shape": "disc",
+          "color": "深紫",
+          "whiteRing": true,
+          "ringBbox": [35, 37],
+          "ringFill": 0.14
+        },
+        "symbol": {
+          "color": "白色偏淡紫",
+          "hue": 262,
+          "shape": "雷元素四芒星",
+          "area": 140,
+          "bbox": [21, 21],
+          "template24": [
+            "000000000110000000000000",
+            "000000001100000000000000",
+            "000000011100000000000000",
+            "000000111100000000000000",
+            "000000000000000000000000",
+            "000000111100000000000000",
+            "000000111100000000000000",
+            "000000111100000000000010",
+            "000000111100000000000010",
+            "011000111100000000000011",
+            "011000011100000000001111",
+            "001000111111111110111111",
+            "011110111111111110111111",
+            "011110111101111110111001",
+            "011110111110110110000000",
+            "011110111100000000000000",
+            "000000000000000000000000",
+            "000000011100000000000000",
+            "000000011100000000000000",
+            "000000011100000000000000",
+            "000000011100000000000000",
+            "000000011100000000000000",
+            "000000000100000000000000",
+            "000000000000000000000000"
+          ]
+        }
+      }
+    },
+    "boss_anemo_hypostasis": {
+      "kind": "boss",
+      "label": "无相之风",
+      "verified": false,
+      "features": null,
+      "note": "已知地点：蒙德·望风山地；尚未取得小地图图标样本，不参与识别。"
+    },
+    "cryo_regisvine": {
+      "kind": "boss",
+      "label": "急冻树",
+      "verified": false,
+      "features": null,
+      "note": "已知地点：蒙德·坠星山谷 / 千风神殿南；尚未取得小地图图标样本，不参与识别。"
+    },
+    "statue_of_seven": {
+      "kind": "statue",
+      "label": "七天神像",
+      "verified": false,
+      "features": {
+        "dominantHsv": null,
+        "frame": { "shape": "disc", "color": "蓝色" },
+        "symbol": null
+      },
+      "note": "4 座神像图标外观相同，即使识别也只能给出候选，不能唯一定位；尚未取得样本。"
+    },
+    "teleport_waypoint": {
+      "kind": "waypoint",
+      "label": "传送锚点",
+      "verified": true,
+      "sample": "t6_night.png（小地图右上）",
+      "features": {
+        "frame": { "shape": "pin", "color": "白色", "bbox": [19, 28], "fill": 0.36 },
+        "symbol": { "color": "青色", "shape": "菱形", "bbox": [7, 7], "area": 31, "hue": 188 }
+      },
+      "note": "传送锚点全图有多处，图标本身无法确定是哪一个，只作旁证。"
+    },
+    "domain_artifact": {
+      "kind": "domain",
+      "label": "秘境入口",
+      "verified": true,
+      "sample": "t6_night.png（小地图左下）",
+      "features": {
+        "frame": { "shape": "diamond", "color": "白色", "bbox": [30, 30], "fill": 0.17 },
+        "symbol": { "color": "青色", "shape": "圆形", "bbox": [9, 9], "area": 49, "hue": 181 }
+      },
+      "note": "秘境全图有多处；青色圆饼表示常驻的圣遗物/天赋材料秘境，仍无法据此唯一定位。"
+    },
+    "domain_weekly": {
+      "kind": "domain",
+      "label": "一次性/周本秘境",
+      "verified": false,
+      "features": null,
+      "note": "需求描述为白色菱形框 + 青色小菱形；尚未取得样本，不参与识别。"
+    },
+    "tracked_quest": {
+      "kind": "quest",
+      "label": "追踪任务/活动图标",
+      "verified": false,
+      "features": null,
+      "ignored": true,
+      "note": "任务、活动、每日委托类图标会随进度变化，按规则不参与定位。"
+    },
+    "random_event": {
+      "kind": "event",
+      "label": "地脉/每日/随机事件",
+      "verified": false,
+      "features": null,
+      "ignored": true,
+      "note": "不稳定图标，按规则忽略。"
+    }
+  }
+}

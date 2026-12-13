@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "updated": "2026-11-19",
+  "note": "图标 → 地点对照。只填已经确认的条目；未确认的位置留空，不猜测。guideGroups 为空表示攻略视频没有覆盖该地点的风神瞳分P。",
+  "source": [
+    "游戏内Boss列表：无相之雷标注「蒙德 誓言岬」（bosslist.png）",
+    "小地图实测：t6_night.png 右下角深紫圆盘 + 白色雷元素符号",
+    "需求2 第 5 节给出的已知对照"
+  ],
+  "landmarks": [
+    {
+      "id": "boss_electro_hypostasis",
+      "iconType": "boss_electro_hypostasis",
+      "name": "无相之雷",
+      "nation": "蒙德",
+      "region": "誓言岬",
+      "aliases": [],
+      "guideGroups": ["誓言岬"],
+      "unique": true,
+      "mappingVerified": true,
+      "iconVerified": true,
+      "basis": "小地图图标为深紫圆盘 + 白环 + 白色雷元素四芒星；游戏内Boss列表标注「蒙德 誓言岬」"
+    },
+    {
+      "id": "boss_anemo_hypostasis",
+      "iconType": "boss_anemo_hypostasis",
+      "name": "无相之风",
+      "nation": "蒙德",
+      "region": "望风山地",
+      "aliases": [],
+      "guideGroups": ["望风山地"],
+      "unique": true,
+      "mappingVerified": true,
+      "iconVerified": false,
+      "basis": "需求2 第 5 节已知对照；图标样本尚未收录，暂不可识别"
+    },
+    {
+      "id": "cryo_regisvine",
+      "iconType": "cryo_regisvine",
+      "name": "急冻树",
+      "nation": "蒙德",
+      "region": "坠星山谷",
+      "aliases": ["千风神殿南"],
+      "guideGroups": [],
+      "unique": true,
+      "mappingVerified": true,
+      "iconVerified": false,
+      "basis": "需求2 第 5 节已知对照：蒙德·坠星山谷 / 千风神殿南；图标样本尚未收录；攻略无对应分P"
+    },
+    {
+      "id": "statue_of_seven",
+      "iconType": "statue_of_seven",
+      "name": "七天神像",
+      "nation": "蒙德",
+      "region": "",
+      "aliases": [],
+      "guideGroups": [],
+      "unique": false,
+      "mappingVerified": true,
+      "iconVerified": false,
+      "candidates": [
+        { "region": "星落湖", "guideGroups": [] },
+        { "region": "风起地", "guideGroups": ["风起地"] },
+        { "region": "苍风高地", "guideGroups": [] },
+        { "region": "明冠山地", "guideGroups": [] }
+      ],
+      "basis": "需求2 第 5 节：4 座神像分别位于星落湖、风起地、苍风高地、明冠山地；图标相同，不能唯一定位"
+    },
+    {
+      "id": "teleport_waypoint",
+      "iconType": "teleport_waypoint",
+      "name": "传送锚点",
+      "nation": "蒙德",
+      "region": "",
+      "aliases": [],
+      "guideGroups": [],
+      "unique": false,
+      "mappingVerified": false,
+      "iconVerified": true,
+      "basis": "白底泪滴形 + 青色菱形；全图多处，无法唯一定位"
+    },
+    {
+      "id": "domain_artifact",
+      "iconType": "domain_artifact",
+      "name": "秘境入口",
+      "nation": "蒙德",
+      "region": "",
+      "aliases": [],
+      "guideGroups": [],
+      "unique": false,
+      "mappingVerified": false,
+      "iconVerified": true,
+      "basis": "白色菱形框 + 青色圆形；全图多处，无法唯一定位"
+    }
+  ]
+}
